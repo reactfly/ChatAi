@@ -1,0 +1,80 @@
+/* Reset e bases */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: #111827;
+  background: #f8fafc;
+  line-height: 1.6;
+}
+
+:root {
+  --container: 1100px;
+  --radius: 10px;
+  --brand: #2563eb;
+  --brand-700: #1d4ed8;
+  --text-muted: #6b7280;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+}
+
+.container { max-width: var(--container); margin: 0 auto; padding: 24px; }
+
+.site-header { background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%); border-bottom: 1px solid var(--border); }
+.site-header h1 { margin: 0; font-size: 28px; }
+.site-header p { margin: 6px 0 0; color: var(--text-muted); }
+
+.toc { display: flex; gap: 12px; margin: 18px 0 12px; flex-wrap: wrap; }
+.toc a { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: #111827; background: #fff; }
+.toc a:hover { border-color: var(--brand); color: var(--brand); }
+
+.demo-section { margin: 28px 0; }
+.demo-section > h2 { margin: 0 0 8px; font-size: 22px; }
+.demo-section > p { margin: 0 0 18px; color: var(--text-muted); }
+
+.demo-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin: 16px 0; overflow: hidden; }
+.demo-card header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.demo-card h3 { margin: 0; font-size: 18px; }
+.demo-card .demo-live { padding: 16px; }
+.demo-card .code { margin: 0; padding: 0; border-top: 1px solid var(--border); background: #0b1220; color: #e5e7eb; overflow: auto; }
+.demo-card .code code { display: block; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; line-height: 1.5; white-space: pre; }
+
+.copy-btn { appearance: none; border: 1px solid var(--border); background: #fff; color: #111827; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+
+/* Componentes */
+.btn { appearance: none; border: 1px solid var(--border); background: #fff; color: #111827; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: box-shadow .2s ease, transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn.primary { background: var(--brand); color: #fff; border-color: transparent; }
+.btn.primary:hover { background: var(--brand-700); }
+.btn.outline { background: #fff; color: var(--brand); border-color: var(--brand); }
+.btn.outline:hover { background: #eff6ff; }
+
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fff; box-shadow: var(--shadow); }
+.card h4 { margin: 0 0 8px; font-size: 16px; }
+.card p { margin: 0 0 12px; color: var(--text-muted); }
+
+/* Dialog */
+dialog { border: none; border-radius: 12px; padding: 0; width: min(520px, 92vw); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(2, 6, 23, .5); backdrop-filter: saturate(120%) blur(2px); }
+dialog form { padding: 18px; }
+.dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+
+/* Transições dedicadas */
+.btn.glow { transition: box-shadow .2s ease, transform .2s ease; }
+.btn.glow:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+
+/* Accordion efeito altura com overflow */
+details.accordion { border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+details.accordion > summary { cursor: pointer; list-style: none; padding: 12px 14px; }
+details.accordion > summary::-webkit-details-marker { display: none; }
+details.accordion[open] > summary { border-bottom: 1px solid var(--border); }
+details.accordion .accordion-content { overflow: hidden; max-height: 0; padding: 0 14px; transition: max-height .3s ease; }
+details.accordion[open] .accordion-content { max-height: 200px; padding: 12px 14px; }
+
+/* Efeitos */
+.typewriter { border-right: 2px solid var(--brand); white-space: nowrap; overflow: hidden; min-height: 1.2em; }
+
+.site-footer { text-align: center; color: var(--text-muted); padding: 24px 0 48px; }
