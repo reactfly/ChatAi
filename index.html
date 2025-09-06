@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Componentes Web - Demonstração</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-cube"></i>
+                <span>Component System</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#elementos" class="nav-link">Elementos</a></li>
+                <li><a href="#modulos" class="nav-link">Módulos</a></li>
+                <li><a href="#transicoes" class="nav-link">Transições</a></li>
+                <li><a href="#efeitos" class="nav-link">Efeitos</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero gradient-bg">
+        <div class="container">
+            <h1 class="hero-title fade-in">Sistema de Componentes Web</h1>
+            <p class="hero-subtitle fade-in-delay">
+                Biblioteca completa com elementos, módulos, transições e efeitos prontos para uso
+            </p>
+            <div class="hero-buttons fade-in-delay-2">
+                <button class="btn btn-primary btn-lg pulse">
+                    <i class="fas fa-rocket"></i> Começar
+                </button>
+                <button class="btn btn-outline btn-lg">
+                    <i class="fas fa-code"></i> Ver Código
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elementos Section -->
+    <section id="elementos" class="section">
+        <div class="container">
+            <h2 class="section-title">Elementos Básicos</h2>
+            <p class="section-subtitle">Componentes fundamentais para construir interfaces</p>
+
+            <!-- Buttons -->
+            <div class="component-demo">
+                <h3>Botões</h3>
+                <div class="demo-preview">
+                    <button class="btn btn-primary">Primary</button>
+                    <button class="btn btn-secondary">Secondary</button>
+                    <button class="btn btn-success">Success</button>
+                    <button class="btn btn-danger">Danger</button>
+                    <button class="btn btn-warning">Warning</button>
+                    <button class="btn btn-info">Info</button>
+                    <button class="btn btn-outline">Outline</button>
+                    <button class="btn btn-ghost">Ghost</button>
+                    <button class="btn btn-primary" disabled>Disabled</button>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="buttons-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="buttons-code">&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="btn btn-warning"&gt;Warning&lt;/button&gt;
+&lt;button class="btn btn-info"&gt;Info&lt;/button&gt;
+&lt;button class="btn btn-outline"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-ghost"&gt;Ghost&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Input Fields -->
+            <div class="component-demo">
+                <h3>Campos de Entrada</h3>
+                <div class="demo-preview">
+                    <div class="form-group">
+                        <label class="form-label">Nome Completo</label>
+                        <input type="text" class="form-input" placeholder="Digite seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input input-icon" placeholder="seu@email.com">
+                        <i class="fas fa-envelope input-icon-left"></i>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-input" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mensagem</label>
+                        <textarea class="form-input" rows="3" placeholder="Digite sua mensagem..."></textarea>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="inputs-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="inputs-code">&lt;div class="form-group"&gt;
+    &lt;label class="form-label"&gt;Nome Completo&lt;/label&gt;
+    &lt;input type="text" class="form-input" placeholder="Digite seu nome"&gt;
+&lt;/div&gt;
+
+&lt;div class="form-group"&gt;
+    &lt;label class="form-label"&gt;Email&lt;/label&gt;
+    &lt;input type="email" class="form-input input-icon" placeholder="seu@email.com"&gt;
+    &lt;i class="fas fa-envelope input-icon-left"&gt;&lt;/i&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="component-demo">
+                <h3>Cards</h3>
+                <div class="demo-preview card-grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/400x200/667eea/ffffff?text=Card+Image" class="card-image" alt="Card">
+                        <div class="card-body">
+                            <h4 class="card-title">Card Simples</h4>
+                            <p class="card-text">Este é um exemplo de card com imagem, título e descrição.</p>
+                            <button class="btn btn-primary btn-sm">Ação</button>
+                        </div>
+                    </div>
+                    <div class="card card-hover">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h4 class="card-title">Card com Hover</h4>
+                            <p class="card-text">Este card tem efeito hover com elevação e transição suave.</p>
+                        </div>
+                    </div>
+                    <div class="card card-gradient">
+                        <div class="card-body">
+                            <h4 class="card-title text-white">Card Gradiente</h4>
+                            <p class="card-text text-white">Card com fundo gradiente colorido.</p>
+                            <button class="btn btn-outline btn-white btn-sm">Saiba Mais</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="cards-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="cards-code">&lt;div class="card"&gt;
+    &lt;img src="image.jpg" class="card-image" alt="Card"&gt;
+    &lt;div class="card-body"&gt;
+        &lt;h4 class="card-title"&gt;Card Simples&lt;/h4&gt;
+        &lt;p class="card-text"&gt;Descrição do card&lt;/p&gt;
+        &lt;button class="btn btn-primary btn-sm"&gt;Ação&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="card card-hover"&gt;
+    &lt;div class="card-body"&gt;
+        &lt;div class="card-icon"&gt;
+            &lt;i class="fas fa-rocket"&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;h4 class="card-title"&gt;Card com Hover&lt;/h4&gt;
+        &lt;p class="card-text"&gt;Descrição&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="component-demo">
+                <h3>Badges e Tags</h3>
+                <div class="demo-preview">
+                    <span class="badge">Default</span>
+                    <span class="badge badge-primary">Primary</span>
+                    <span class="badge badge-success">Success</span>
+                    <span class="badge badge-danger">Danger</span>
+                    <span class="badge badge-warning">Warning</span>
+                    <span class="badge badge-info">Info</span>
+                    <span class="badge badge-dark">Dark</span>
+                    <span class="badge badge-pill badge-primary">Pill Badge</span>
+                    <span class="badge badge-outline">Outline</span>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="badges-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="badges-code">&lt;span class="badge"&gt;Default&lt;/span&gt;
+&lt;span class="badge badge-primary"&gt;Primary&lt;/span&gt;
+&lt;span class="badge badge-success"&gt;Success&lt;/span&gt;
+&lt;span class="badge badge-danger"&gt;Danger&lt;/span&gt;
+&lt;span class="badge badge-pill badge-primary"&gt;Pill Badge&lt;/span&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulos Section -->
+    <section id="modulos" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Módulos Avançados</h2>
+            <p class="section-subtitle">Componentes complexos e interativos</p>
+
+            <!-- Modal -->
+            <div class="component-demo">
+                <h3>Modal</h3>
+                <div class="demo-preview">
+                    <button class="btn btn-primary" onclick="openModal('demoModal')">Abrir Modal</button>
+                    <button class="btn btn-info" onclick="openModal('fullscreenModal')">Modal Fullscreen</button>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="modal-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="modal-code">&lt;div class="modal" id="demoModal"&gt;
+    &lt;div class="modal-content"&gt;
+        &lt;div class="modal-header"&gt;
+            &lt;h3 class="modal-title"&gt;Título do Modal&lt;/h3&gt;
+            &lt;button class="modal-close" onclick="closeModal('demoModal')"&gt;&times;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="modal-body"&gt;
+            &lt;p&gt;Conteúdo do modal...&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="modal-footer"&gt;
+            &lt;button class="btn btn-secondary" onclick="closeModal('demoModal')"&gt;Cancelar&lt;/button&gt;
+            &lt;button class="btn btn-primary"&gt;Confirmar&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="component-demo">
+                <h3>Tabs / Abas</h3>
+                <div class="demo-preview">
+                    <div class="tabs">
+                        <div class="tab-nav">
+                            <button class="tab-link active" onclick="openTab(event, 'tab1')">
+                                <i class="fas fa-home"></i> Home
+                            </button>
+                            <button class="tab-link" onclick="openTab(event, 'tab2')">
+                                <i class="fas fa-user"></i> Perfil
+                            </button>
+                            <button class="tab-link" onclick="openTab(event, 'tab3')">
+                                <i class="fas fa-cog"></i> Configurações
+                            </button>
+                        </div>
+                        <div id="tab1" class="tab-content active">
+                            <h4>Conteúdo Home</h4>
+                            <p>Este é o conteúdo da primeira aba. Você pode adicionar qualquer conteúdo HTML aqui.</p>
+                        </div>
+                        <div id="tab2" class="tab-content">
+                            <h4>Conteúdo Perfil</h4>
+                            <p>Informações do perfil do usuário aparecem aqui.</p>
+                        </div>
+                        <div id="tab3" class="tab-content">
+                            <h4>Configurações</h4>
+                            <p>Opções de configuração do sistema.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="tabs-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="tabs-code">&lt;div class="tabs"&gt;
+    &lt;div class="tab-nav"&gt;
+        &lt;button class="tab-link active" onclick="openTab(event, 'tab1')"&gt;
+            &lt;i class="fas fa-home"&gt;&lt;/i&gt; Home
+        &lt;/button&gt;
+        &lt;button class="tab-link" onclick="openTab(event, 'tab2')"&gt;
+            &lt;i class="fas fa-user"&gt;&lt;/i&gt; Perfil
+        &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id="tab1" class="tab-content active"&gt;
+        &lt;h4&gt;Conteúdo Home&lt;/h4&gt;
+        &lt;p&gt;Conteúdo da aba&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div id="tab2" class="tab-content"&gt;
+        &lt;h4&gt;Conteúdo Perfil&lt;/h4&gt;
+        &lt;p&gt;Conteúdo da aba&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Accordion -->
+            <div class="component-demo">
+                <h3>Accordion / Sanfona</h3>
+                <div class="demo-preview">
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(event)">
+                                <span>Seção 1: Introdução</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Conteúdo da primeira seção do accordion. Pode conter qualquer elemento HTML.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(event)">
+                                <span>Seção 2: Recursos</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Lista de recursos disponíveis:</p>
+                                <ul>
+                                    <li>Recurso 1</li>
+                                    <li>Recurso 2</li>
+                                    <li>Recurso 3</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(event)">
+                                <span>Seção 3: Conclusão</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Conteúdo final do accordion com informações adicionais.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="accordion-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="accordion-code">&lt;div class="accordion"&gt;
+    &lt;div class="accordion-item"&gt;
+        &lt;button class="accordion-header" onclick="toggleAccordion(event)"&gt;
+            &lt;span&gt;Seção 1&lt;/span&gt;
+            &lt;i class="fas fa-chevron-down"&gt;&lt;/i&gt;
+        &lt;/button&gt;
+        &lt;div class="accordion-content"&gt;
+            &lt;p&gt;Conteúdo da seção&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Carousel -->
+            <div class="component-demo">
+                <h3>Carousel / Slider</h3>
+                <div class="demo-preview">
+                    <div class="carousel" id="carousel1">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://via.placeholder.com/800x400/667eea/ffffff?text=Slide+1" alt="Slide 1">
+                                <div class="carousel-caption">
+                                    <h3>Primeiro Slide</h3>
+                                    <p>Descrição do primeiro slide</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://via.placeholder.com/800x400/f56565/ffffff?text=Slide+2" alt="Slide 2">
+                                <div class="carousel-caption">
+                                    <h3>Segundo Slide</h3>
+                                    <p>Descrição do segundo slide</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://via.placeholder.com/800x400/48bb78/ffffff?text=Slide+3" alt="Slide 3">
+                                <div class="carousel-caption">
+                                    <h3>Terceiro Slide</h3>
+                                    <p>Descrição do terceiro slide</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control carousel-prev" onclick="changeSlide(-1, 'carousel1')">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-control carousel-next" onclick="changeSlide(1, 'carousel1')">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="carousel-indicators">
+                            <span class="indicator active" onclick="goToSlide(0, 'carousel1')"></span>
+                            <span class="indicator" onclick="goToSlide(1, 'carousel1')"></span>
+                            <span class="indicator" onclick="goToSlide(2, 'carousel1')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="carousel-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-html" id="carousel-code">&lt;div class="carousel" id="carousel1"&gt;
+    &lt;div class="carousel-inner"&gt;
+        &lt;div class="carousel-item active"&gt;
+            &lt;img src="slide1.jpg" alt="Slide 1"&gt;
+            &lt;div class="carousel-caption"&gt;
+                &lt;h3&gt;Título&lt;/h3&gt;
+                &lt;p&gt;Descrição&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class="carousel-control carousel-prev" onclick="changeSlide(-1, 'carousel1')"&gt;
+        &lt;i class="fas fa-chevron-left"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+    &lt;button class="carousel-control carousel-next" onclick="changeSlide(1, 'carousel1')"&gt;
+        &lt;i class="fas fa-chevron-right"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transições Section -->
+    <section id="transicoes" class="section">
+        <div class="container">
+            <h2 class="section-title">Transições CSS</h2>
+            <p class="section-subtitle">Animações e transições suaves</p>
+
+            <!-- Fade Animations -->
+            <div class="component-demo">
+                <h3>Fade Animations</h3>
+                <div class="demo-preview">
+                    <div class="animation-grid">
+                        <div class="animation-box fade-in">Fade In</div>
+                        <div class="animation-box fade-out">Fade Out</div>
+                        <div class="animation-box fade-up">Fade Up</div>
+                        <div class="animation-box fade-down">Fade Down</div>
+                        <div class="animation-box fade-left">Fade Left</div>
+                        <div class="animation-box fade-right">Fade Right</div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="fade-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-css" id="fade-code">.fade-in { animation: fadeIn 1s ease; }
+.fade-up { animation: fadeInUp 1s ease; }
+.fade-down { animation: fadeInDown 1s ease; }
+.fade-left { animation: fadeInLeft 1s ease; }
+.fade-right { animation: fadeInRight 1s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Slide Animations -->
+            <div class="component-demo">
+                <h3>Slide Animations</h3>
+                <div class="demo-preview">
+                    <div class="animation-grid">
+                        <div class="animation-box slide-in-left">Slide Left</div>
+                        <div class="animation-box slide-in-right">Slide Right</div>
+                        <div class="animation-box slide-in-top">Slide Top</div>
+                        <div class="animation-box slide-in-bottom">Slide Bottom</div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="slide-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-css" id="slide-code">.slide-in-left { animation: slideInLeft 0.5s ease; }
+.slide-in-right { animation: slideInRight 0.5s ease; }
+.slide-in-top { animation: slideInTop 0.5s ease; }
+.slide-in-bottom { animation: slideInBottom 0.5s ease; }
+
+@keyframes slideInLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Rotate & Scale -->
+            <div class="component-demo">
+                <h3>Rotate & Scale</h3>
+                <div class="demo-preview">
+                    <div class="animation-grid">
+                        <div class="animation-box rotate">Rotate</div>
+                        <div class="animation-box scale-up">Scale Up</div>
+                        <div class="animation-box scale-down">Scale Down</div>
+                        <div class="animation-box flip">Flip</div>
+                        <div class="animation-box bounce">Bounce</div>
+                        <div class="animation-box shake">Shake</div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="rotate-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-css" id="rotate-code">.rotate { animation: rotate 2s linear infinite; }
+.scale-up { animation: scaleUp 0.5s ease; }
+.flip { animation: flip 1s ease; }
+.bounce { animation: bounce 1s infinite; }
+.shake { animation: shake 0.5s; }
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Efeitos Section -->
+    <section id="efeitos" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Efeitos Especiais</h2>
+            <p class="section-subtitle">Efeitos visuais e interativos avançados</p>
+
+            <!-- Hover Effects -->
+            <div class="component-demo">
+                <h3>Efeitos Hover</h3>
+                <div class="demo-preview">
+                    <div class="effects-grid">
+                        <div class="effect-box hover-grow">
+                            <i class="fas fa-expand"></i>
+                            <span>Grow</span>
+                        </div>
+                        <div class="effect-box hover-shrink">
+                            <i class="fas fa-compress"></i>
+                            <span>Shrink</span>
+                        </div>
+                        <div class="effect-box hover-rotate">
+                            <i class="fas fa-sync"></i>
+                            <span>Rotate</span>
+                        </div>
+                        <div class="effect-box hover-shadow">
+                            <i class="fas fa-cloud"></i>
+                            <span>Shadow</span>
+                        </div>
+                        <div class="effect-box hover-glow">
+                            <i class="fas fa-star"></i>
+                            <span>Glow</span>
+                        </div>
+                        <div class="effect-box hover-lift">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Lift</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="hover-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-css" id="hover-code">.hover-grow:hover { transform: scale(1.1); }
+.hover-shrink:hover { transform: scale(0.9); }
+.hover-rotate:hover { transform: rotate(10deg); }
+.hover-shadow:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.hover-glow:hover { box-shadow: 0 0 20px rgba(102, 126, 234, 0.6); }
+.hover-lift:hover { transform: translateY(-10px); }</code></pre>
+                </div>
+            </div>
+
+            <!-- Gradient Effects -->
+            <div class="component-demo">
+                <h3>Gradientes Animados</h3>
+                <div class="demo-preview">
+                    <div class="gradient-grid">
+                        <div class="gradient-box gradient-animated">Gradiente Animado</div>
+                        <div class="gradient-box gradient-rainbow">Rainbow</div>
+                        <div class="gradient-box gradient-pulse">Pulse</div>
+                        <div class="gradient-box gradient-shimmer">Shimmer</div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="gradient-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-css" id="gradient-code">.gradient-animated {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Parallax Effect -->
+            <div class="component-demo">
+                <h3>Efeito Parallax</h3>
+                <div class="demo-preview">
+                    <div class="parallax-container" onmousemove="handleParallax(event)">
+                        <div class="parallax-layer" data-speed="2">
+                            <div class="parallax-element">Camada 1</div>
+                        </div>
+                        <div class="parallax-layer" data-speed="5">
+                            <div class="parallax-element">Camada 2</div>
+                        </div>
+                        <div class="parallax-layer" data-speed="8">
+                            <div class="parallax-element">Camada 3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="parallax-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-javascript" id="parallax-code">function handleParallax(e) {
+    const layers = document.querySelectorAll('.parallax-layer');
+    const x = (window.innerWidth - e.pageX) / 100;
+    const y = (window.innerHeight - e.pageY) / 100;
+    
+    layers.forEach(layer => {
+        const speed = layer.dataset.speed;
+        layer.style.transform = `translateX(${x * speed}px) translateY(${y * speed}px)`;
+    });
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Text Effects -->
+            <div class="component-demo">
+                <h3>Efeitos de Texto</h3>
+                <div class="demo-preview">
+                    <div class="text-effects">
+                        <h4 class="text-glitch" data-text="GLITCH">GLITCH</h4>
+                        <h4 class="text-neon">NEON</h4>
+                        <h4 class="text-3d">3D TEXT</h4>
+                        <h4 class="text-gradient">GRADIENT</h4>
+                        <h4 class="text-typing">Typing Effect...</h4>
+                    </div>
+                </div>
+                <div class="code-wrapper">
+                    <button class="copy-btn" data-target="text-code">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre><code class="language-css" id="text-code">.text-glitch {
+    position: relative;
+    animation: glitch 2s infinite;
+}
+
+.text-neon {
+    color: #fff;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+}
+
+.text-3d {
+    text-shadow: 1px 1px 0 #ccc, 2px 2px 0 #bbb, 3px 3px 0 #aaa, 
+                 4px 4px 0 #999, 5px 5px 5px rgba(0,0,0,0.3);
+}
+
+.text-gradient {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div class="modal" id="demoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Modal de Demonstração</h3>
+                <button class="modal-close" onclick="closeModal('demoModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Este é um modal de exemplo com header, body e footer.</p>
+                <p>Você pode adicionar qualquer conteúdo HTML aqui.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('demoModal')">Cancelar</button>
+                <button class="btn btn-primary">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal modal-fullscreen" id="fullscreenModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Modal Fullscreen</h3>
+                <button class="modal-close" onclick="closeModal('fullscreenModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>Modal em Tela Cheia</h4>
+                <p>Este modal ocupa toda a tela do navegador.</p>
+                <p>Perfeito para formulários grandes ou conteúdo extenso.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('fullscreenModal')">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sistema de Componentes Web. Todos os direitos reservados.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">GitHub</a>
+                <a href="#" class="footer-link">Documentação</a>
+                <a href="#" class="footer-link">Suporte</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/effects.js"></script>
+</body>
+</html>
