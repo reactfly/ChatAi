@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MSapp – Landing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">MSapp</div>
+        <nav class="nav">
+          <a href="#sobre">Sobre</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#contato" class="btn btn-light">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="MSapp Hero">
+        <div class="hero-gradient" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 class="headline">Organize projetos com estilo</h1>
+            <p class="subhead">Uma experiência moderna para tarefas, progresso e produtividade.</p>
+            <div class="cta-group">
+              <a class="btn btn-light" href="#download">Baixar</a>
+              <a class="btn btn-ghost" href="#sobre">Saiba mais</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="orb orb-1" aria-hidden="true"></div>
+            <div class="orb orb-2" aria-hidden="true"></div>
+            <div class="devices">
+              <div class="device device-left" aria-hidden="true">
+                <div class="notch"></div>
+                <div class="screen">
+                  <div class="calendar">
+                    <div class="month">Oct, 2020</div>
+                    <div class="days">
+                      <div class="day">10</div>
+                      <div class="day muted">11</div>
+                    </div>
+                  </div>
+                  <div class="task-list">
+                    <div class="task">
+                      <span class="dot"></span>
+                      <div class="task-lines">
+                        <div class="line w-70"></div>
+                        <div class="line w-40 light"></div>
+                      </div>
+                    </div>
+                    <div class="task">
+                      <span class="dot"></span>
+                      <div class="task-lines">
+                        <div class="line w-50"></div>
+                        <div class="line w-30 light"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="device device-right">
+                <div class="notch"></div>
+                <div class="screen">
+                  <div class="greeting">
+                    <div class="hello">Hello, <strong>Daisy</strong>!</div>
+                    <div class="note">Tenha um ótimo dia!</div>
+                  </div>
+                  <div class="cards">
+                    <div class="card card-primary"></div>
+                    <div class="card card-secondary"></div>
+                  </div>
+                  <div class="progress">
+                    <div class="line w-80"></div>
+                    <div class="line w-60 light"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="badge badge-chat" aria-hidden="true">?</div>
+              <div class="badge badge-shield" aria-hidden="true">⛨</div>
+              <div class="badge badge-home" aria-hidden="true">⌂</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" class="about">
+        <div class="container about-inner">
+          <h2>About Our App</h2>
+          <p class="kicker">Why We Built MSapp</p>
+          <p class="about-text">
+            Criada para equipes modernas, a MSapp combina tarefas, progresso e colaboração
+            em um layout elegante e intuitivo. Inspirado pelo design exibido, este layout
+            demonstra como seu conteúdo pode brilhar com tipografia limpa e cores vibrantes.
+          </p>
+          <div class="avatar" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>© <span id="year"></span> MSapp</span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+  </html>
+
