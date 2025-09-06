@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<item type="drawable" name="notification_template_icon_bg">#3333b5e5</item>
+<item type="drawable" name="notification_template_icon_low_bg">#0cffffff</item>
+<item type="drawable" name="dummy_ae_1c">false</item>
+<item type="drawable" name="dummy_ae_6f">false</item>
+<item type="drawable" name="dummy_ae_70">false</item>
+<item type="drawable" name="dummy_ae_71">false</item>
+<item type="drawable" name="dummy_ae_72">false</item>
+<item type="drawable" name="dummy_ae_73">false</item>
+<item type="drawable" name="dummy_ae_74">false</item>
+<item type="drawable" name="dummy_ae_86">false</item>
+<item type="drawable" name="dummy_ae_88">false</item>
+</resources>
