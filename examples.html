@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplos Avançados - Sistema UI</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/elements.css">
+    <link rel="stylesheet" href="styles/modules.css">
+    <link rel="stylesheet" href="styles/transitions.css">
+    <link rel="stylesheet" href="styles/effects.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .example-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .example-title {
+            color: #6366f1;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .example-item {
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        
+        .code-example {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .demo-canvas {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #000;
+        }
+        
+        .control-panel {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pricing-card.featured {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #6366f1;
+            margin: 1rem 0;
+        }
+        
+        .pricing-card.featured .price {
+            color: white;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin: 1rem 0;
+        }
+        
+        .testimonial::before {
+            content: '"';
+            font-size: 4rem;
+            color: #6366f1;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .timeline-advanced {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline-advanced::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item-advanced {
+            display: flex;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .timeline-item-advanced:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content-advanced {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 0 2rem;
+            position: relative;
+        }
+        
+        .timeline-marker-advanced {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 400px;
+        }
+        
+        .notification {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-left: 4px solid #6366f1;
+            animation: slideInRight 0.3s ease;
+            position: relative;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .progress-advanced {
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 20px;
+            position: relative;
+        }
+        
+        .progress-bar-advanced {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar-advanced::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>UI System - Exemplos</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#advanced-cards">Cards Avançados</a></li>
+                <li><a href="#interactive-elements">Interativos</a></li>
+                <li><a href="#data-visualization">Visualização</a></li>
+                <li><a href="#advanced-effects">Efeitos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div style="height: 80px;"></div> <!-- Spacer for fixed nav -->
+
+    <div class="container">
+        <!-- Advanced Cards Section -->
+        <section id="advanced-cards" class="example-section">
+            <h2 class="example-title">Cards Avançados</h2>
+            
+            <div class="example-grid">
+                <!-- Stats Cards -->
+                <div class="stats-card">
+                    <i class="fas fa-users" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>1,234</h3>
+                    <p>Usuários Ativos</p>
+                </div>
+                
+                <div class="stats-card">
+                    <i class="fas fa-chart-line" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>89.5%</h3>
+                    <p>Taxa de Conversão</p>
+                </div>
+                
+                <div class="stats-card">
+                    <i class="fas fa-dollar-sign" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>$45,678</h3>
+                    <p>Receita Mensal</p>
+                </div>
+            </div>
+            
+            <div class="code-example">
+&lt;div class="stats-card"&gt;
+    &lt;i class="fas fa-users" style="font-size: 2rem; margin-bottom: 1rem;"&gt;&lt;/i&gt;
+    &lt;h3&gt;1,234&lt;/h3&gt;
+    &lt;p&gt;Usuários Ativos&lt;/p&gt;
+&lt;/div&gt;
+            </div>
+        </section>
+
+        <!-- Pricing Cards -->
+        <section class="example-section">
+            <h2 class="example-title">Cards de Preços</h2>
+            
+            <div class="example-grid">
+                <div class="pricing-card">
+                    <h3>Básico</h3>
+                    <div class="price">$9<small>/mês</small></div>
+                    <ul class="feature-list">
+                        <li>✓ 10 Projetos</li>
+                        <li>✓ 100GB Storage</li>
+                        <li>✓ Suporte Email</li>
+                    </ul>
+                    <button class="btn btn-outline">Escolher Plano</button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Profissional</h3>
+                    <div class="price">$29<small>/mês</small></div>
+                    <ul class="feature-list">
+                        <li>✓ Projetos Ilimitados</li>
+                        <li>✓ 1TB Storage</li>
+                        <li>✓ Suporte Prioritário</li>
+                        <li>✓ Analytics Avançados</li>
+                    </ul>
+                    <button class="btn btn-primary">Escolher Plano</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$99<small>/mês</small></div>
+                    <ul class="feature-list">
+                        <li>✓ Tudo do Profissional</li>
+                        <li>✓ Storage Ilimitado</li>
+                        <li>✓ Suporte 24/7</li>
+                        <li>✓ API Personalizada</li>
+                    </ul>
+                    <button class="btn btn-outline">Contato</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Elements -->
+        <section id="interactive-elements" class="example-section">
+            <h2 class="example-title">Elementos Interativos</h2>
+            
+            <!-- Advanced Progress Bar -->
+            <div class="example-item">
+                <h4>Barra de Progresso Avançada</h4>
+                <div class="progress-advanced">
+                    <div class="progress-bar-advanced" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="control-panel">
+                    <button class="btn btn-primary btn-small" onclick="animateProgress()">Animar Progresso</button>
+                    <button class="btn btn-secondary btn-small" onclick="resetProgress()">Reset</button>
+                </div>
+            </div>
+
+            <!-- Interactive Buttons -->
+            <div class="example-item">
+                <h4>Botões Interativos</h4>
+                <div class="control-panel">
+                    <button class="btn btn-primary liquid-btn">Liquid Button</button>
+                    <button class="btn btn-secondary magnetic">Magnetic Button</button>
+                    <button class="btn btn-success hover-tilt">Tilt Button</button>
+                    <button class="btn btn-warning hover-glow">Glow Button</button>
+                </div>
+            </div>
+
+            <!-- Notification System -->
+            <div class="example-item">
+                <h4>Sistema de Notificações</h4>
+                <div class="control-panel">
+                    <button class="btn btn-success btn-small" onclick="showSuccessNotification()">Sucesso</button>
+                    <button class="btn btn-warning btn-small" onclick="showWarningNotification()">Aviso</button>
+                    <button class="btn btn-danger btn-small" onclick="showErrorNotification()">Erro</button>
+                    <button class="btn btn-primary btn-small" onclick="showInfoNotification()">Info</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Visualization -->
+        <section id="data-visualization" class="example-section">
+            <h2 class="example-title">Visualização de Dados</h2>
+            
+            <!-- Advanced Timeline -->
+            <div class="timeline-advanced">
+                <div class="timeline-item-advanced">
+                    <div class="timeline-marker-advanced">1</div>
+                    <div class="timeline-content-advanced">
+                        <h4>Início do Projeto</h4>
+                        <p class="text-muted">Janeiro 2024</p>
+                        <p>Iniciamos o desenvolvimento do sistema UI com foco em componentes modernos e acessíveis.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item-advanced">
+                    <div class="timeline-marker-advanced">2</div>
+                    <div class="timeline-content-advanced">
+                        <h4>Primeira Versão</h4>
+                        <p class="text-muted">Março 2024</p>
+                        <p>Lançamento da primeira versão com elementos básicos e módulos principais.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item-advanced">
+                    <div class="timeline-marker-advanced">3</div>
+                    <div class="timeline-content-advanced">
+                        <h4>Efeitos Visuais</h4>
+                        <p class="text-muted">Maio 2024</p>
+                        <p>Adição de efeitos visuais avançados e sistema de partículas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Effects -->
+        <section id="advanced-effects" class="example-section">
+            <h2 class="example-title">Efeitos Avançados</h2>
+            
+            <!-- Particle Systems -->
+            <div class="example-item">
+                <h4>Sistemas de Partículas</h4>
+                <canvas id="advancedParticles" class="demo-canvas" width="600" height="300"></canvas>
+                <div class="control-panel">
+                    <button class="btn btn-primary btn-small" onclick="startAdvancedParticles()">Partículas</button>
+                    <button class="btn btn-success btn-small" onclick="startFireworks()">Fogos</button>
+                    <button class="btn btn-warning btn-small" onclick="startSnow()">Neve</button>
+                    <button class="btn btn-danger btn-small" onclick="stopAllEffects()">Parar</button>
+                </div>
+            </div>
+
+            <!-- Text Effects -->
+            <div class="example-item">
+                <h4>Efeitos de Texto</h4>
+                <div style="text-align: center; padding: 2rem; background: #1a1a2e; border-radius: 8px; color: white;">
+                    <h2 class="glitch-text" data-text="GLITCH EFFECT">GLITCH EFFECT</h2>
+                    <h3 class="typewriter">Texto sendo digitado...</h3>
+                    <h3 class="neon-glow">Neon Glow Text</h3>
+                </div>
+            </div>
+
+            <!-- Morphing Shapes -->
+            <div class="example-item">
+                <h4>Formas Morphing</h4>
+                <div style="display: flex; justify-content: center; gap: 2rem; padding: 2rem;">
+                    <div class="morph-shape morph-circle"></div>
+                    <div class="morph-shape morph-square"></div>
+                </div>
+                <p class="text-center text-muted">Passe o mouse sobre as formas</p>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="example-section">
+            <h2 class="example-title">Depoimentos</h2>
+            
+            <div class="testimonial">
+                <p>Este sistema UI revolucionou a forma como desenvolvemos interfaces. Os componentes são elegantes, responsivos e extremamente fáceis de usar.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JS</div>
+                    <div>
+                        <strong>João Silva</strong>
+                        <p class="text-muted">Desenvolvedor Frontend</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial">
+                <p>A qualidade dos efeitos visuais e a facilidade de implementação fazem deste sistema uma escolha obrigatória para qualquer projeto moderno.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MS</div>
+                    <div>
+                        <strong>Maria Santos</strong>
+                        <p class="text-muted">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/modules.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/particles.js"></script>
+    
+    <script>
+        // Advanced Progress Animation
+        function animateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                } else {
+                    width += 2;
+                    progressBar.style.width = width + '%';
+                }
+            }, 50);
+        }
+        
+        function resetProgress() {
+            document.getElementById('progressBar').style.width = '0%';
+        }
+        
+        // Notification System
+        function showNotification(message, type) {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">&times;</button>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        function showSuccessNotification() {
+            showNotification('Operação realizada com sucesso!', 'success');
+        }
+        
+        function showWarningNotification() {
+            showNotification('Atenção: Verifique os dados inseridos.', 'warning');
+        }
+        
+        function showErrorNotification() {
+            showNotification('Erro: Não foi possível completar a operação.', 'error');
+        }
+        
+        function showInfoNotification() {
+            showNotification('Informação: Sistema atualizado para a versão 2.0.', 'info');
+        }
+        
+        // Advanced Particle Systems
+        let advancedSystem = null;
+        
+        function startAdvancedParticles() {
+            const canvas = document.getElementById('advancedParticles');
+            if (!advancedSystem) {
+                advancedSystem = new ParticleEffects.ParticleSystem(canvas, {
+                    particleCount: 80,
+                    particleSize: 3,
+                    particleSpeed: 1.5,
+                    particleColor: '#6366f1',
+                    connectionDistance: 150,
+                    mouseInteraction: true,
+                    backgroundColor: '#0f0f23'
+                });
+            }
+            advancedSystem.start();
+        }
+        
+        function startFireworks() {
+            const canvas = document.getElementById('advancedParticles');
+            if (advancedSystem) advancedSystem.stop();
+            
+            const fireworks = new ParticleEffects.FireworksSystem(canvas);
+            fireworks.start();
+        }
+        
+        function startSnow() {
+            const canvas = document.getElementById('advancedParticles');
+            if (advancedSystem) advancedSystem.stop();
+            
+            const snow = new ParticleEffects.SnowEffect(canvas);
+            snow.start();
+        }
+        
+        function stopAllEffects() {
+            if (advancedSystem) {
+                advancedSystem.stop();
+            }
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-start particles
+            setTimeout(startAdvancedParticles, 1000);
+            
+            // Auto-animate progress
+            setTimeout(animateProgress, 2000);
+        });
+    </script>
+</body>
+</html>

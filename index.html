@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Elementos, Módulos, Transições e Efeitos</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/elements.css">
+    <link rel="stylesheet" href="styles/modules.css">
+    <link rel="stylesheet" href="styles/transitions.css">
+    <link rel="stylesheet" href="styles/effects.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar slide-down">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>UI System</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#elements">Elementos</a></li>
+                <li><a href="#modules">Módulos</a></li>
+                <li><a href="#transitions">Transições</a></li>
+                <li><a href="#effects">Efeitos</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero parallax-bg">
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">Sistema Completo de UI</h1>
+            <p class="hero-subtitle">Elementos, Módulos, Transições e Efeitos para seus projetos web</p>
+            <button class="btn btn-primary btn-large ripple-effect">Começar Agora</button>
+        </div>
+        <div class="hero-particles"></div>
+    </section>
+
+    <!-- Elements Section -->
+    <section id="elements" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Elementos Básicos</h2>
+            
+            <!-- Buttons -->
+            <div class="demo-group fade-in-up">
+                <h3>Botões</h3>
+                <div class="demo-content">
+                    <button class="btn btn-primary ripple-effect">Primário</button>
+                    <button class="btn btn-secondary ripple-effect">Secundário</button>
+                    <button class="btn btn-success ripple-effect">Sucesso</button>
+                    <button class="btn btn-warning ripple-effect">Aviso</button>
+                    <button class="btn btn-danger ripple-effect">Perigo</button>
+                    <button class="btn btn-outline ripple-effect">Outline</button>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>&lt;button class="btn btn-primary ripple-effect"&gt;Primário&lt;/button&gt;
+&lt;button class="btn btn-secondary ripple-effect"&gt;Secundário&lt;/button&gt;
+&lt;button class="btn btn-success ripple-effect"&gt;Sucesso&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="demo-group fade-in-up">
+                <h3>Cards</h3>
+                <div class="demo-content">
+                    <div class="card hover-lift">
+                        <div class="card-header">
+                            <h4>Card Básico</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Este é um card básico com efeito hover.</p>
+                            <button class="btn btn-primary btn-small">Ação</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-image hover-lift">
+                        <img src="https://via.placeholder.com/300x200" alt="Placeholder">
+                        <div class="card-body">
+                            <h4>Card com Imagem</h4>
+                            <p>Card com imagem e overlay.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>&lt;div class="card hover-lift"&gt;
+    &lt;div class="card-header"&gt;
+        &lt;h4&gt;Card Básico&lt;/h4&gt;
+    &lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;p&gt;Este é um card básico com efeito hover.&lt;/p&gt;
+        &lt;button class="btn btn-primary btn-small"&gt;Ação&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Forms -->
+            <div class="demo-group fade-in-up">
+                <h3>Formulários</h3>
+                <div class="demo-content">
+                    <form class="form">
+                        <div class="form-group">
+                            <label for="name">Nome:</label>
+                            <input type="text" id="name" class="form-input" placeholder="Digite seu nome">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" class="form-input" placeholder="Digite seu email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem:</label>
+                            <textarea id="message" class="form-textarea" placeholder="Digite sua mensagem"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </form>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>&lt;form class="form"&gt;
+    &lt;div class="form-group"&gt;
+        &lt;label for="name"&gt;Nome:&lt;/label&gt;
+        &lt;input type="text" id="name" class="form-input" placeholder="Digite seu nome"&gt;
+    &lt;/div&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section id="modules" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Módulos Avançados</h2>
+
+            <!-- Carousel -->
+            <div class="demo-group fade-in-up">
+                <h3>Carrossel</h3>
+                <div class="demo-content">
+                    <div class="carousel" id="carousel1">
+                        <div class="carousel-container">
+                            <div class="carousel-slide active">
+                                <img src="https://via.placeholder.com/600x300/FF6B6B/FFFFFF?text=Slide+1" alt="Slide 1">
+                                <div class="carousel-caption">
+                                    <h4>Primeiro Slide</h4>
+                                    <p>Descrição do primeiro slide</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://via.placeholder.com/600x300/4ECDC4/FFFFFF?text=Slide+2" alt="Slide 2">
+                                <div class="carousel-caption">
+                                    <h4>Segundo Slide</h4>
+                                    <p>Descrição do segundo slide</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://via.placeholder.com/600x300/45B7D1/FFFFFF?text=Slide+3" alt="Slide 3">
+                                <div class="carousel-caption">
+                                    <h4>Terceiro Slide</h4>
+                                    <p>Descrição do terceiro slide</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn prev" onclick="prevSlide('carousel1')">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next" onclick="nextSlide('carousel1')">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="carousel-indicators">
+                            <span class="indicator active" onclick="currentSlide('carousel1', 1)"></span>
+                            <span class="indicator" onclick="currentSlide('carousel1', 2)"></span>
+                            <span class="indicator" onclick="currentSlide('carousel1', 3)"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>&lt;div class="carousel" id="carousel1"&gt;
+    &lt;div class="carousel-container"&gt;
+        &lt;div class="carousel-slide active"&gt;
+            &lt;img src="image1.jpg" alt="Slide 1"&gt;
+            &lt;div class="carousel-caption"&gt;
+                &lt;h4&gt;Primeiro Slide&lt;/h4&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class="carousel-btn prev" onclick="prevSlide('carousel1')"&gt;
+        &lt;i class="fas fa-chevron-left"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="demo-group fade-in-up">
+                <h3>Abas (Tabs)</h3>
+                <div class="demo-content">
+                    <div class="tabs" id="tabs1">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" onclick="openTab(event, 'tab1-content1')">Aba 1</button>
+                            <button class="tab-btn" onclick="openTab(event, 'tab1-content2')">Aba 2</button>
+                            <button class="tab-btn" onclick="openTab(event, 'tab1-content3')">Aba 3</button>
+                        </div>
+                        <div class="tab-content">
+                            <div id="tab1-content1" class="tab-pane active">
+                                <h4>Conteúdo da Aba 1</h4>
+                                <p>Este é o conteúdo da primeira aba. Você pode adicionar qualquer HTML aqui.</p>
+                            </div>
+                            <div id="tab1-content2" class="tab-pane">
+                                <h4>Conteúdo da Aba 2</h4>
+                                <p>Este é o conteúdo da segunda aba com informações diferentes.</p>
+                            </div>
+                            <div id="tab1-content3" class="tab-pane">
+                                <h4>Conteúdo da Aba 3</h4>
+                                <p>E este é o conteúdo da terceira aba.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>&lt;div class="tabs" id="tabs1"&gt;
+    &lt;div class="tab-buttons"&gt;
+        &lt;button class="tab-btn active" onclick="openTab(event, 'tab1-content1')"&gt;Aba 1&lt;/button&gt;
+        &lt;button class="tab-btn" onclick="openTab(event, 'tab1-content2')"&gt;Aba 2&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="tab-content"&gt;
+        &lt;div id="tab1-content1" class="tab-pane active"&gt;
+            &lt;h4&gt;Conteúdo da Aba 1&lt;/h4&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <!-- Accordion -->
+            <div class="demo-group fade-in-up">
+                <h3>Acordeão</h3>
+                <div class="demo-content">
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <h4>Seção 1</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <p>Conteúdo da primeira seção do acordeão. Aqui você pode adicionar qualquer informação relevante.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <h4>Seção 2</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <p>Conteúdo da segunda seção com informações diferentes e úteis.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <h4>Seção 3</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <p>Terceira seção com mais conteúdo interessante para o usuário.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>&lt;div class="accordion"&gt;
+    &lt;div class="accordion-item"&gt;
+        &lt;div class="accordion-header" onclick="toggleAccordion(this)"&gt;
+            &lt;h4&gt;Seção 1&lt;/h4&gt;
+            &lt;i class="fas fa-chevron-down"&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div class="accordion-content"&gt;
+            &lt;p&gt;Conteúdo da seção...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transitions Section -->
+    <section id="transitions" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Transições</h2>
+
+            <div class="demo-group fade-in-up">
+                <h3>Animações de Entrada</h3>
+                <div class="demo-content">
+                    <div class="transition-demo">
+                        <button class="btn btn-primary" onclick="triggerAnimation('fade-in-up')">Fade In Up</button>
+                        <button class="btn btn-secondary" onclick="triggerAnimation('slide-in-left')">Slide In Left</button>
+                        <button class="btn btn-success" onclick="triggerAnimation('zoom-in')">Zoom In</button>
+                        <button class="btn btn-warning" onclick="triggerAnimation('rotate-in')">Rotate In</button>
+                    </div>
+                    <div class="animation-target">
+                        <div class="demo-box">Elemento Animado</div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>/* CSS */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="demo-group fade-in-up">
+                <h3>Transições Hover</h3>
+                <div class="demo-content">
+                    <div class="hover-demo">
+                        <div class="hover-box hover-scale">Hover Scale</div>
+                        <div class="hover-box hover-rotate">Hover Rotate</div>
+                        <div class="hover-box hover-glow">Hover Glow</div>
+                        <div class="hover-box hover-slide">Hover Slide</div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>.hover-scale {
+    transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.1);
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Effects Section -->
+    <section id="effects" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Efeitos Visuais</h2>
+
+            <!-- Parallax -->
+            <div class="demo-group fade-in-up">
+                <h3>Efeito Parallax</h3>
+                <div class="demo-content">
+                    <div class="parallax-container">
+                        <div class="parallax-element" data-speed="0.5">
+                            <h4>Elemento Parallax</h4>
+                            <p>Este elemento se move em velocidade diferente do scroll</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>// JavaScript
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const parallax = document.querySelectorAll('.parallax-element');
+    
+    parallax.forEach(element => {
+        const speed = element.dataset.speed;
+        const yPos = -(scrolled * speed);
+        element.style.transform = `translateY(${yPos}px)`;
+    });
+});</code></pre>
+                </div>
+            </div>
+
+            <!-- Particle System -->
+            <div class="demo-group fade-in-up">
+                <h3>Sistema de Partículas</h3>
+                <div class="demo-content">
+                    <div class="particle-container">
+                        <canvas id="particleCanvas" width="600" height="300"></canvas>
+                        <div class="particle-controls">
+                            <button class="btn btn-primary" onclick="startParticles()">Iniciar</button>
+                            <button class="btn btn-secondary" onclick="stopParticles()">Parar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button class="copy-code" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i> Copiar Código
+                    </button>
+                    <pre><code>// Sistema de Partículas
+class Particle {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 2;
+        this.vy = (Math.random() - 0.5) * 2;
+        this.life = 1;
+    }
+    
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life -= 0.01;
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Modal de Exemplo</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Este é um modal de exemplo com animações suaves.</p>
+                <button class="btn btn-primary" onclick="closeModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sistema UI. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/modules.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/particles.js"></script>
+</body>
+</html>

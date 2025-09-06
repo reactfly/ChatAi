@@ -1,0 +1,637 @@
+/* ===== EFEITOS VISUAIS ===== */
+
+/* Parallax Background */
+.parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.parallax-element {
+    transition: transform 0.1s ease-out;
+}
+
+/* Particle System */
+.particle-container {
+    position: relative;
+    background: #1a1a2e;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#particleCanvas {
+    display: block;
+    background: linear-gradient(135deg, #0f0f23, #16213e);
+    border-radius: 12px;
+}
+
+.particle-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Glass Morphism */
+.glass {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glass-dark {
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Neumorphism */
+.neumorphic {
+    background: #e0e5ec;
+    border-radius: 20px;
+    box-shadow: 
+        9px 9px 16px #a3b1c6,
+        -9px -9px 16px #ffffff;
+}
+
+.neumorphic-inset {
+    background: #e0e5ec;
+    border-radius: 20px;
+    box-shadow: 
+        inset 9px 9px 16px #a3b1c6,
+        inset -9px -9px 16px #ffffff;
+}
+
+.neumorphic-dark {
+    background: #2d3748;
+    border-radius: 20px;
+    box-shadow: 
+        9px 9px 16px #1a202c,
+        -9px -9px 16px #404a5c;
+}
+
+/* Gradient Effects */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-border {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    -webkit-mask-composite: xor;
+}
+
+/* Hover Effects Avançados */
+.hover-tilt {
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.hover-tilt:hover {
+    transform: perspective(1000px) rotateX(10deg) rotateY(10deg);
+}
+
+.hover-float {
+    transition: transform 0.3s ease;
+}
+
+.hover-float:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hover-flip {
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.hover-flip:hover {
+    transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+}
+
+.flip-back {
+    transform: rotateY(180deg);
+}
+
+/* Glitch Effect */
+.glitch-text {
+    position: relative;
+    color: white;
+    font-weight: bold;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    animation: glitch-1 0.5s infinite;
+    color: #ff0000;
+    z-index: -1;
+}
+
+.glitch-text::after {
+    animation: glitch-2 0.5s infinite;
+    color: #00ff00;
+    z-index: -2;
+}
+
+@keyframes glitch-1 {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-2 {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(2px, 2px); }
+    40% { transform: translate(2px, -2px); }
+    60% { transform: translate(-2px, 2px); }
+    80% { transform: translate(-2px, -2px); }
+}
+
+/* Neon Effects */
+.neon-box {
+    background: #0f0f23;
+    border: 2px solid #6366f1;
+    border-radius: 12px;
+    box-shadow: 
+        0 0 10px #6366f1,
+        inset 0 0 10px #6366f1;
+    animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+    0% {
+        box-shadow: 
+            0 0 5px #6366f1,
+            inset 0 0 5px #6366f1;
+    }
+    100% {
+        box-shadow: 
+            0 0 20px #6366f1,
+            0 0 30px #6366f1,
+            inset 0 0 10px #6366f1;
+    }
+}
+
+/* Matrix Rain Effect */
+.matrix-container {
+    position: relative;
+    background: #000;
+    overflow: hidden;
+    border-radius: 12px;
+    height: 300px;
+}
+
+.matrix-rain {
+    position: absolute;
+    top: -100%;
+    color: #0f0;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    animation: matrixFall 3s linear infinite;
+}
+
+@keyframes matrixFall {
+    to {
+        top: 100%;
+    }
+}
+
+/* Liquid Button */
+.liquid-btn {
+    position: relative;
+    padding: 1rem 2rem;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.liquid-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.liquid-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Morphing Shapes */
+.morph-shape {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transition: all 0.5s ease;
+    margin: 1rem;
+}
+
+.morph-circle {
+    border-radius: 50%;
+}
+
+.morph-circle:hover {
+    border-radius: 20%;
+    transform: rotate(45deg);
+}
+
+.morph-square {
+    border-radius: 0;
+}
+
+.morph-square:hover {
+    border-radius: 50%;
+    transform: scale(1.2);
+}
+
+/* CSS Filters Effects */
+.filter-blur:hover {
+    filter: blur(2px);
+    transition: filter 0.3s ease;
+}
+
+.filter-brightness:hover {
+    filter: brightness(1.3);
+    transition: filter 0.3s ease;
+}
+
+.filter-contrast:hover {
+    filter: contrast(1.5);
+    transition: filter 0.3s ease;
+}
+
+.filter-grayscale:hover {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.filter-hue-rotate:hover {
+    filter: hue-rotate(180deg);
+    transition: filter 0.3s ease;
+}
+
+.filter-invert:hover {
+    filter: invert(100%);
+    transition: filter 0.3s ease;
+}
+
+.filter-saturate:hover {
+    filter: saturate(2);
+    transition: filter 0.3s ease;
+}
+
+.filter-sepia:hover {
+    filter: sepia(100%);
+    transition: filter 0.3s ease;
+}
+
+/* Text Effects */
+.text-shadow-glow {
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+}
+
+.text-stroke {
+    -webkit-text-stroke: 2px #6366f1;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 3D Effects */
+.card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.card-3d:hover {
+    transform: perspective(1000px) rotateX(10deg) rotateY(10deg);
+}
+
+.text-3d {
+    color: #6366f1;
+    text-shadow: 
+        1px 1px 0 #4f46e5,
+        2px 2px 0 #4338ca,
+        3px 3px 0 #3730a3,
+        4px 4px 0 #312e81,
+        5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Clip Path Effects */
+.clip-polygon {
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+    transition: clip-path 0.3s ease;
+}
+
+.clip-polygon:hover {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.clip-circle {
+    clip-path: circle(50% at 50% 50%);
+    transition: clip-path 0.3s ease;
+}
+
+.clip-circle:hover {
+    clip-path: circle(70% at 50% 50%);
+}
+
+/* Mask Effects */
+.mask-gradient {
+    mask: linear-gradient(90deg, transparent, black, transparent);
+    -webkit-mask: linear-gradient(90deg, transparent, black, transparent);
+}
+
+.mask-radial {
+    mask: radial-gradient(circle at center, black 50%, transparent 70%);
+    -webkit-mask: radial-gradient(circle at center, black 50%, transparent 70%);
+}
+
+/* Loading Effects */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.wave-loading {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #6366f1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.dots-loading {
+    display: inline-block;
+}
+
+.dots-loading::after {
+    content: '';
+    animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        content: '';
+    }
+    40% {
+        content: '.';
+    }
+    60% {
+        content: '..';
+    }
+    90%, 100% {
+        content: '...';
+    }
+}
+
+/* Scroll Effects */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-zoom {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease;
+}
+
+.scroll-zoom.revealed {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Interactive Effects */
+.magnetic {
+    transition: transform 0.2s ease;
+}
+
+.tilt-effect {
+    transition: transform 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+/* Cursor Effects */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-grab {
+    cursor: grab;
+}
+
+.cursor-grab:active {
+    cursor: grabbing;
+}
+
+.cursor-zoom-in {
+    cursor: zoom-in;
+}
+
+/* Background Patterns */
+.pattern-dots {
+    background-image: radial-gradient(circle, #6366f1 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.pattern-grid {
+    background-image: 
+        linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.pattern-diagonal {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(99, 102, 241, 0.1) 10px,
+        rgba(99, 102, 241, 0.1) 20px
+    );
+}
+
+/* Advanced Hover States */
+.hover-expand {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.hover-expand:hover {
+    transform: scale(1.05);
+}
+
+.hover-expand::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.hover-expand:hover::before {
+    left: 100%;
+}
+
+/* Responsive Effects */
+@media (max-width: 768px) {
+    .hover-tilt:hover {
+        transform: none;
+    }
+    
+    .hover-flip:hover {
+        transform: none;
+    }
+    
+    .card-3d:hover {
+        transform: none;
+    }
+    
+    .parallax-bg {
+        background-attachment: scroll;
+    }
+    
+    .particle-container {
+        height: 200px;
+    }
+    
+    #particleCanvas {
+        width: 100%;
+        height: 200px;
+    }
+    
+    .morph-shape {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .parallax-element,
+    .hover-tilt,
+    .hover-flip,
+    .card-3d,
+    .liquid-btn,
+    .morph-shape {
+        transition: none;
+        animation: none;
+        transform: none;
+    }
+    
+    .neon-box {
+        animation: none;
+    }
+    
+    .matrix-rain {
+        animation: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .glass,
+    .glass-dark,
+    .neumorphic,
+    .neumorphic-inset,
+    .neumorphic-dark {
+        background: white;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .neon-box {
+        background: white;
+        border: 1px solid #ccc;
+        box-shadow: none;
+        animation: none;
+    }
+    
+    .particle-container,
+    .matrix-container {
+        display: none;
+    }
+}
