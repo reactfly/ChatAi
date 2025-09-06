@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MSapp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">MSapp</div>
+        <nav class="nav">
+          <a href="#sobre">Sobre</a>
+          <a href="#features">Recursos</a>
+          <a class="btn btn-light" href="#download">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="MSapp hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Organize seus projetos com estilo</h1>
+            <p>
+              A MSapp ajuda você a acompanhar tarefas, metas e progresso em um
+              design moderno e intuitivo.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-light" href="#download">Começar agora</a>
+              <a class="btn btn-ghost" href="#sobre">Saiba mais</a>
+            </div>
+          </div>
+
+          <div class="device-stage" aria-hidden="true">
+            <div class="oval"></div>
+            <div class="phone phone-left">
+              <div class="screen">
+                <div class="topbar">
+                  <div class="pill"></div>
+                </div>
+                <div class="calendar">
+                  <div class="month">Oct, 2020</div>
+                  <div class="days">
+                    <span>10</span>
+                    <span>11</span>
+                    <span>12</span>
+                  </div>
+                </div>
+                <div class="list">
+                  <div class="item"></div>
+                  <div class="item"></div>
+                  <div class="item"></div>
+                </div>
+                <div class="bottom-nav"></div>
+              </div>
+            </div>
+
+            <div class="phone phone-right">
+              <div class="screen">
+                <div class="topbar">
+                  <div class="pill"></div>
+                  <div class="avatar"></div>
+                </div>
+                <div class="greeting">
+                  <h3>
+                    Hello, <span class="accent">Daisy</span>!
+                  </h3>
+                  <small>Have a nice day!</small>
+                </div>
+                <div class="tabs">
+                  <span class="tab active">My tasks</span>
+                  <span class="tab">Project</span>
+                  <span class="tab">Note</span>
+                </div>
+                <div class="cards">
+                  <div class="card primary"></div>
+                  <div class="card secondary"></div>
+                </div>
+                <div class="progress">
+                  <div class="progress-card"></div>
+                </div>
+                <div class="bottom-nav"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" class="about">
+        <div class="container about-inner">
+          <h2>About Our App</h2>
+          <div class="divider"></div>
+          <p class="subtitle">Why We Built MSapp</p>
+          <p class="lead">
+            Construímos a MSapp para simplificar a gestão do dia a dia. Uma
+            interface amigável, foco na produtividade e componentes
+            cuidadosamente desenhados para entregar a experiência mostrada no
+            layout acima.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> MSapp. Todos os direitos reservados.</small>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+  </html>
+
