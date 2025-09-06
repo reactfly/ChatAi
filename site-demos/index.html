@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demos: Elementos, Módulos, Transições e Efeitos</title>
+    <meta name="description" content="Demonstrações de elementos UI, transições CSS e efeitos JS em módulos." />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>UI Demos</h1>
+        <p>Elementos, módulos ES, transições e efeitos – com código para cópia.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="toc">
+        <a href="#elements">Elementos</a>
+        <a href="#transitions">Transições</a>
+        <a href="#effects">Efeitos</a>
+      </nav>
+
+      <section id="elements" class="demo-section">
+        <h2>Elementos</h2>
+        <p>Botões, cards e um modal como componentes básicos.</p>
+
+        <article class="demo-card" data-demo="button">
+          <header>
+            <h3>Botão</h3>
+            <button class="copy-btn" data-target="button-code">Copiar código</button>
+          </header>
+          <div class="demo-live">
+            <button class="btn primary" id="btn-live">Clique</button>
+          </div>
+          <pre class="code"><code id="button-code" data-lang="html">&lt;button class=&quot;btn primary&quot;&gt;Clique&lt;/button&gt;</code></pre>
+        </article>
+
+        <article class="demo-card" data-demo="card">
+          <header>
+            <h3>Card</h3>
+            <button class="copy-btn" data-target="card-code">Copiar código</button>
+          </header>
+          <div class="demo-live">
+            <div class="card">
+              <h4>Título do Card</h4>
+              <p>Conteúdo do card com texto de exemplo.</p>
+              <button class="btn">Ação</button>
+            </div>
+          </div>
+          <pre class="code"><code id="card-code" data-lang="html">&lt;div class=&quot;card&quot;&gt;
+  &lt;h4&gt;Título do Card&lt;/h4&gt;
+  &lt;p&gt;Conteúdo do card com texto de exemplo.&lt;/p&gt;
+  &lt;button class=&quot;btn&quot;&gt;Ação&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </article>
+
+        <article class="demo-card" data-demo="modal">
+          <header>
+            <h3>Modal</h3>
+            <button class="copy-btn" data-target="modal-code">Copiar código</button>
+          </header>
+          <div class="demo-live">
+            <button class="btn" id="open-modal">Abrir Modal</button>
+            <dialog id="demo-modal">
+              <form method="dialog">
+                <h4>Exemplo de Modal</h4>
+                <p>Este é um modal usando &lt;dialog&gt; nativo.</p>
+                <menu class="dialog-actions">
+                  <button class="btn outline" value="cancel">Cancelar</button>
+                  <button class="btn primary" value="confirm">OK</button>
+                </menu>
+              </form>
+            </dialog>
+          </div>
+          <pre class="code"><code id="modal-code" data-lang="html">&lt;button class=&quot;btn&quot; id=&quot;open-modal&quot;&gt;Abrir Modal&lt;/button&gt;
+&lt;dialog id=&quot;demo-modal&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;h4&gt;Exemplo de Modal&lt;/h4&gt;
+    &lt;p&gt;Este é um modal usando &amp;lt;dialog&amp;gt; nativo.&lt;/p&gt;
+    &lt;menu class=&quot;dialog-actions&quot;&gt;
+      &lt;button class=&quot;btn outline&quot; value=&quot;cancel&quot;&gt;Cancelar&lt;/button&gt;
+      &lt;button class=&quot;btn primary&quot; value=&quot;confirm&quot;&gt;OK&lt;/button&gt;
+    &lt;/menu&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        </article>
+      </section>
+
+      <section id="transitions" class="demo-section">
+        <h2>Transições</h2>
+        <p>Transições CSS suaves para hover e expansão.</p>
+
+        <article class="demo-card" data-demo="hover">
+          <header>
+            <h3>Hover Glow</h3>
+            <button class="copy-btn" data-target="hover-code">Copiar código</button>
+          </header>
+          <div class="demo-live">
+            <button class="btn glow">Passe o mouse</button>
+          </div>
+          <pre class="code"><code id="hover-code" data-lang="css">.btn.glow {
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.btn.glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}</code></pre>
+        </article>
+
+        <article class="demo-card" data-demo="accordion">
+          <header>
+            <h3>Acordeão (expandir/contrair)</h3>
+            <button class="copy-btn" data-target="accordion-code">Copiar código</button>
+          </header>
+          <div class="demo-live">
+            <details class="accordion">
+              <summary>Mais detalhes</summary>
+              <div class="accordion-content">
+                <p>Conteúdo com altura animada usando CSS.</p>
+              </div>
+            </details>
+          </div>
+          <pre class="code"><code id="accordion-code" data-lang="html">&lt;details class=&quot;accordion&quot;&gt;
+  &lt;summary&gt;Mais detalhes&lt;/summary&gt;
+  &lt;div class=&quot;accordion-content&quot;&gt;
+    &lt;p&gt;Conteúdo com altura animada usando CSS.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/details&gt;</code></pre>
+        </article>
+      </section>
+
+      <section id="effects" class="demo-section">
+        <h2>Efeitos</h2>
+        <p>Efeitos com JavaScript em módulos ES.</p>
+
+        <article class="demo-card" data-demo="typewriter">
+          <header>
+            <h3>Máquina de Escrever</h3>
+            <button class="copy-btn" data-target="typewriter-code">Copiar código</button>
+          </header>
+          <div class="demo-live">
+            <div id="typewriter" class="typewriter" data-text="Texto animado com efeito máquina de escrever."></div>
+          </div>
+          <pre class="code"><code id="typewriter-code" data-lang="js">import { typewriterEffect } from './assets/js/modules/effects.js';
+
+const el = document.querySelector('#typewriter');
+typewriterEffect(el, el.dataset.text, { speed: 40 });</code></pre>
+        </article>
+
+        <article class="demo-card" data-demo="toast">
+          <header>
+            <h3>Toast</h3>
+            <button class="copy-btn" data-target="toast-code">Copiar código</button>
+          </header>
+          <div class="demo-live">
+            <button class="btn" id="show-toast">Mostrar Toast</button>
+          </div>
+          <pre class="code"><code id="toast-code" data-lang="js">import { showToast } from './assets/js/modules/effects.js';
+
+showToast('Ação realizada com sucesso!', { variant: 'success' });</code></pre>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <p>Feito com HTML, CSS e módulos ES. Copie e use livremente.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="./assets/js/main.js"></script>
+  </body>
+  </html>
