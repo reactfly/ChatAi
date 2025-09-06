@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo: Elementos, Módulos, Transições e Efeitos</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="topnav">
+      <div class="navwrap">
+        <a href="#elementos">Elementos</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#transicoes">Transições</a>
+        <a href="#efeitos">Efeitos</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <header class="hero">
+        <h1>UI Kit Demo — Elementos, Módulos, Transições e Efeitos</h1>
+        <p>Exemplos com código para copiar e colar.</p>
+      </header>
+
+      <section id="elementos">
+        <h2>Elementos</h2>
+        <p class="lead">Botões e cartões prontos para uso.</p>
+        <div class="demo-grid">
+          <div class="surface card">
+            <h3>Botões</h3>
+            <div class="row">
+              <button class="btn btn--primary" data-tooltip="Primário">Primário</button>
+              <button class="btn btn--outline">Outline</button>
+              <button class="btn btn--danger">Perigo</button>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions">
+                <button class="btn copy-btn" data-copy>Copiar</button>
+              </div>
+              <pre><code>&lt;button class="btn btn--primary"&gt;Primário&lt;/button&gt;
+&lt;button class="btn btn--outline"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn--danger"&gt;Perigo&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="surface card">
+            <h3>Cartão</h3>
+            <div class="surface pad">
+              <strong>Título</strong>
+              <p class="muted">Conteúdo interno do cartão.</p>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions">
+                <button class="btn copy-btn" data-copy>Copiar</button>
+              </div>
+              <pre><code>&lt;div class="surface pad"&gt;
+  &lt;strong&gt;Título&lt;/strong&gt;
+  &lt;p class="muted"&gt;Conteúdo interno do cartão.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="modulos">
+        <h2>Módulos</h2>
+        <p class="lead">Componentes interativos com JavaScript.</p>
+
+        <div class="demo-grid">
+          <div class="surface card">
+            <h3>Modal</h3>
+            <button class="btn btn--primary" id="openModal">Abrir Modal</button>
+            <div class="modal" id="demoModal" aria-hidden="true">
+              <div class="modal__overlay" data-modal-close></div>
+              <div class="modal__content">
+                <div class="modal__header">
+                  <h4 class="modal__title">Exemplo de Modal</h4>
+                  <button class="icon-btn" data-modal-close aria-label="Fechar">✕</button>
+                </div>
+                <p class="muted">Este é um modal com transição.</p>
+                <div class="mt-12 row">
+                  <button class="btn" data-modal-close>Fechar</button>
+                </div>
+              </div>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>&lt;button id="openModal" class="btn btn--primary"&gt;Abrir Modal&lt;/button&gt;
+&lt;div class="modal" id="demoModal" aria-hidden="true"&gt;
+  &lt;div class="modal__overlay" data-modal-close&gt;&lt;/div&gt;
+  &lt;div class="modal__content"&gt;
+    &lt;div class="modal__header"&gt;
+      &lt;h4 class="modal__title"&gt;Exemplo de Modal&lt;/h4&gt;
+      &lt;button class="icon-btn" data-modal-close aria-label="Fechar"&gt;✕&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="muted"&gt;Este é um modal com transição.&lt;/p&gt;
+    &lt;div class="mt-12 row"&gt;
+      &lt;button class="btn" data-modal-close&gt;Fechar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <div class="code-block mt-8">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>import { createModal } from './js/modules/modal.js';
+const modal = createModal('#demoModal');
+document.getElementById('openModal')?.addEventListener('click', modal.open);</code></pre>
+            </div>
+          </div>
+
+          <div class="surface card">
+            <h3>Tabs</h3>
+            <div class="tabs" id="demoTabs">
+              <div class="tabs__nav" role="tablist">
+                <button role="tab" data-tab="tab-a">Aba A</button>
+                <button role="tab" data-tab="tab-b">Aba B</button>
+                <button role="tab" data-tab="tab-c">Aba C</button>
+              </div>
+              <div class="tabs__panels">
+                <div role="tabpanel" id="tab-a" class="tabs__panel">Conteúdo A</div>
+                <div role="tabpanel" id="tab-b" class="tabs__panel">Conteúdo B</div>
+                <div role="tabpanel" id="tab-c" class="tabs__panel">Conteúdo C</div>
+              </div>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>&lt;div class="tabs" id="demoTabs"&gt;
+  &lt;div class="tabs__nav" role="tablist"&gt;
+    &lt;button role="tab" data-tab="tab-a"&gt;Aba A&lt;/button&gt;
+    &lt;button role="tab" data-tab="tab-b"&gt;Aba B&lt;/button&gt;
+    &lt;button role="tab" data-tab="tab-c"&gt;Aba C&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="tabs__panels"&gt;
+    &lt;div role="tabpanel" id="tab-a" class="tabs__panel"&gt;Conteúdo A&lt;/div&gt;
+    &lt;div role="tabpanel" id="tab-b" class="tabs__panel"&gt;Conteúdo B&lt;/div&gt;
+    &lt;div role="tabpanel" id="tab-c" class="tabs__panel"&gt;Conteúdo C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <div class="code-block mt-8">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>import { createTabs } from './js/modules/tabs.js';
+createTabs('#demoTabs');</code></pre>
+            </div>
+          </div>
+
+          <div class="surface card">
+            <h3>Tooltip</h3>
+            <div class="row">
+              <button class="btn" data-tooltip="Olá! Eu sou um tooltip">Passe o mouse</button>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>&lt;button class="btn" data-tooltip="Olá! Eu sou um tooltip"&gt;Passe o mouse&lt;/button&gt;</code></pre>
+            </div>
+            <div class="code-block mt-8">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>import { attachTooltip } from './js/modules/tooltip.js';
+attachTooltip('[data-tooltip]');</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="transicoes">
+        <h2>Transições</h2>
+        <p class="lead">Helpers para entrada/saída com CSS animations.</p>
+        <div class="demo-grid">
+          <div class="surface card">
+            <h3>Toggle com animação</h3>
+            <div class="row">
+              <button class="btn" id="toggleBox">Alternar</button>
+            </div>
+            <div class="mt-12">
+              <div class="box t-slide-up-in" id="box" style="">
+                <span>Caixa</span>
+              </div>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>import { toggleTransition } from './js/utils/transitions.js';
+const el = document.getElementById('box');
+document.getElementById('toggleBox')?.addEventListener('click', () => {
+  toggleTransition(el, 't-slide-up-in', 't-slide-up-out');
+});</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="efeitos">
+        <h2>Efeitos</h2>
+        <p class="lead">Pequenas interações visuais.</p>
+        <div class="demo-grid">
+          <div class="surface card">
+            <h3>Ripple em Botões</h3>
+            <div class="row">
+              <button class="btn btn--primary ripple">Clique</button>
+              <button class="btn ripple">Clique</button>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>import { attachRippleEffect } from './js/effects/ripple.js';
+attachRippleEffect('.ripple');</code></pre>
+            </div>
+          </div>
+
+          <div class="surface card">
+            <h3>Reveal on Scroll</h3>
+            <div class="row">
+              <div class="surface pad reveal" style="min-width:180px">Item 1</div>
+              <div class="surface pad reveal" style="min-width:180px">Item 2</div>
+              <div class="surface pad reveal" style="min-width:180px">Item 3</div>
+            </div>
+            <div class="code-block mt-12">
+              <div class="code-actions"><button class="btn copy-btn" data-copy>Copiar</button></div>
+              <pre><code>import { createRevealOnScroll } from './js/effects/revealOnScroll.js';
+createRevealOnScroll('.reveal');</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module">
+      import { createModal } from './js/modules/modal.js';
+      import { createTabs } from './js/modules/tabs.js';
+      import { attachTooltip } from './js/modules/tooltip.js';
+      import { toggleTransition } from './js/utils/transitions.js';
+      import { attachRippleEffect } from './js/effects/ripple.js';
+      import { createRevealOnScroll } from './js/effects/revealOnScroll.js';
+      import { copyCode } from './js/utils/copy.js';
+
+      // Modal demo
+      const modal = createModal('#demoModal');
+      document.getElementById('openModal')?.addEventListener('click', modal.open);
+
+      // Tabs demo
+      createTabs('#demoTabs');
+
+      // Tooltip
+      attachTooltip('[data-tooltip]');
+
+      // Transition demo
+      const el = document.getElementById('box');
+      document.getElementById('toggleBox')?.addEventListener('click', () => {
+        toggleTransition(el, 't-slide-up-in', 't-slide-up-out');
+      });
+
+      // Effects
+      attachRippleEffect('.btn');
+      createRevealOnScroll('.reveal');
+
+      // Copy buttons
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => copyCode(btn));
+      });
+    </script>
+  </body>
+  </html>
