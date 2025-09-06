@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo UI - Elementos e Efeitos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Demonstração de Elementos, Módulos, Transições e Efeitos</h1>
+
+    <!-- Botões -->
+    <section id="buttons">
+      <h2>Botões</h2>
+      <div class="demo-wrapper">
+        <button class="btn btn-primary">Primário</button>
+        <button class="btn btn-secondary">Secundário</button>
+      </div>
+      <div class="code-wrapper">
+        <button class="copy-btn">Copiar</button>
+        <pre><code>&lt;button class="btn btn-primary"&gt;Primário&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secundário&lt;/button&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section id="cards">
+      <h2>Cards</h2>
+      <div class="demo-wrapper">
+        <div class="card">
+          <img src="https://picsum.photos/300/180" alt="Imagem aleatória">
+          <div class="card-body">
+            <h3>Título do Card</h3>
+            <p>Descrição breve do conteúdo do card.</p>
+          </div>
+        </div>
+      </div>
+      <div class="code-wrapper">
+        <button class="copy-btn">Copiar</button>
+        <pre><code>&lt;div class="card"&gt;
+  &lt;img src="https://picsum.photos/300/180" alt="Imagem"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3&gt;Título do Card&lt;/h3&gt;
+    &lt;p&gt;Descrição breve do conteúdo do card.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <section id="modalsec">
+      <h2>Modal</h2>
+      <div class="demo-wrapper">
+        <button id="openModalBtn" class="btn btn-primary">Abrir Modal</button>
+      </div>
+      <div class="code-wrapper">
+        <button class="copy-btn">Copiar</button>
+        <pre><code>&lt;button id="openModalBtn" class="btn btn-primary"&gt;Abrir Modal&lt;/button&gt;
+&lt;div id="modalOverlay" class="modal-overlay"&gt;
+  &lt;div class="modal"&gt;
+    &lt;button id="closeModalBtn" class="close-btn"&gt;&times;&lt;/button&gt;
+    &lt;header&gt;Título do Modal&lt;/header&gt;
+    &lt;p&gt;Conteúdo do modal aqui.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <!-- Modal element (outside of code wrapper to be functional) -->
+      <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+          <button id="closeModalBtn" class="close-btn">&times;</button>
+          <header>Título do Modal</header>
+          <p>Conteúdo do modal aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordion -->
+    <section id="accordionsec">
+      <h2>Accordion</h2>
+      <div class="demo-wrapper">
+        <div class="accordion-item">
+          <div class="accordion-header">Seção 1</div>
+          <div class="accordion-content">
+            <p>Conteúdo da seção 1.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">Seção 2</div>
+          <div class="accordion-content">
+            <p>Conteúdo da seção 2.</p>
+          </div>
+        </div>
+      </div>
+      <div class="code-wrapper">
+        <button class="copy-btn">Copiar</button>
+        <pre><code>&lt;div class="accordion-item"&gt;
+  &lt;div class="accordion-header"&gt;Título&lt;/div&gt;
+  &lt;div class="accordion-content"&gt;
+    &lt;p&gt;Conteúdo da seção&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- Tooltip -->
+    <section id="tooltipsec">
+      <h2>Tooltip</h2>
+      <div class="demo-wrapper">
+        <div class="tooltip-container">
+          Passe o mouse aqui
+          <span class="tooltip-text">Tooltip de exemplo</span>
+        </div>
+      </div>
+      <div class="code-wrapper">
+        <button class="copy-btn">Copiar</button>
+        <pre><code>&lt;div class="tooltip-container"&gt;
+  Passe o mouse aqui
+  &lt;span class="tooltip-text"&gt;Tooltip de exemplo&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
